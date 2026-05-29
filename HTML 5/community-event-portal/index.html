@@ -72,6 +72,17 @@
             font-weight: bold;
             color: blue;
         }
+
+        video {
+            border: 4px solid black;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        #videoMessage {
+            color: green;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -160,6 +171,23 @@
                 </tr>
 
             </table>
+
+        </section>
+
+        <!-- Video Invite Section -->
+        <section id="videoInvite">
+
+            <h2>Community Event Promo</h2>
+
+            <video width="500" controls oncanplay="videoReady()">
+
+                <source src="videos/event-video.mp4" type="video/mp4">
+
+                Your browser does not support the video tag.
+
+            </video>
+
+            <p id="videoMessage"></p>
 
         </section>
 
@@ -329,6 +357,19 @@
             document.getElementById("charCount").textContent =
                 text.length;
         }
+
+        // Video Ready Event
+        function videoReady() {
+
+            document.getElementById("videoMessage").textContent =
+                "Video ready to play";
+        }
+
+        // Warn Before Leaving Page
+        window.onbeforeunload = function () {
+
+            return "You have unsaved changes. Are you sure you want to leave?";
+        };
 
     </script>
 
