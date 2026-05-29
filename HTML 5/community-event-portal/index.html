@@ -95,6 +95,19 @@
             color: green;
             font-weight: bold;
         }
+
+        #locationSection {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #eef;
+            border-radius: 10px;
+        }
+
+        #locationOutput {
+            font-weight: bold;
+            color: darkblue;
+            margin-top: 15px;
+        }
     </style>
 </head>
 
@@ -293,6 +306,19 @@
 
     </section>
 
+    <!-- Geolocation Section -->
+    <section id="locationSection">
+
+        <h2>Find Nearby Events</h2>
+
+        <button onclick="findLocation()">
+            Find Nearby Events
+        </button>
+
+        <p id="locationOutput"></p>
+
+    </section>
+
     <!-- Event Feedback Section -->
     <section id="feedback">
 
@@ -468,6 +494,74 @@
 
             document.getElementById("savedMessage").textContent =
                 "Preferences cleared!";
+        }
+
+        function findLocation() {
+
+            // Check browser support
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    showPosition,
+                    showError,
+
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 0
+                    }
+                );
+
+            } else {
+
+                document.getElementById("locationOutput").textContent =
+                    "Geolocation is not supported by this browser.";
+            }
+        }
+
+        // Success Function
+        function showPosition(position) {
+
+            let latitude = position.coords.latitude;
+
+            let longitude = position.coords.longitude;
+
+            document.getElementById("locationOutput").textContent =
+
+                "Latitude: " + latitude +
+                " | Longitude: " + longitude;
+        }
+
+        // Error Handling
+        function showError(error) {
+
+            let message = "";
+
+            switch (error.code) {
+
+                case error.PERMISSION_DENIED:
+
+                    message = "User denied location access.";
+                    break;
+
+                case error.POSITION_UNAVAILABLE:
+
+                    message = "Location information unavailable.";
+                    break;
+
+                case error.TIMEOUT:
+
+                    message = "Location request timed out.";
+                    break;
+
+                default:
+
+                    message = "An unknown error occurred.";
+            }
+
+            document.getElementById("locationOutput").textContent =
+                message;
         }
 
     </script>
