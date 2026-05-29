@@ -83,6 +83,18 @@
             color: green;
             font-weight: bold;
         }
+
+        #preferences {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+        }
+
+        #savedMessage {
+            color: green;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -240,6 +252,47 @@
 
     </section>
 
+    <!-- User Preferences Section -->
+    <section id="preferences">
+
+        <h2>Save Your Preferred Event</h2>
+
+        <label for="preferredEvent">
+            Choose Preferred Event:
+        </label>
+
+        <select id="preferredEvent">
+
+            <option value="">Select Event</option>
+
+            <option value="Music Festival">
+                Music Festival
+            </option>
+
+            <option value="Sports Event">
+                Sports Event
+            </option>
+
+            <option value="Food Fair">
+                Food Fair
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button onclick="savePreference()">
+            Save Preference
+        </button>
+
+        <button onclick="clearPreferences()">
+            Clear Preferences
+        </button>
+
+        <p id="savedMessage"></p>
+
+    </section>
+
     <!-- Event Feedback Section -->
     <section id="feedback">
 
@@ -370,6 +423,52 @@
 
             return "You have unsaved changes. Are you sure you want to leave?";
         };
+
+        // Save Preference
+        function savePreference() {
+
+            let selectedEvent =
+                document.getElementById("preferredEvent").value;
+
+            // Save in localStorage
+            localStorage.setItem(
+                "preferredEvent",
+                selectedEvent
+            );
+
+            // Save in sessionStorage
+            sessionStorage.setItem(
+                "sessionEvent",
+                selectedEvent
+            );
+
+            document.getElementById("savedMessage").textContent =
+                "Preference saved successfully!";
+        }
+
+        // Load Saved Preference
+        window.onload = function () {
+
+            let savedEvent =
+                localStorage.getItem("preferredEvent");
+
+            if (savedEvent) {
+
+                document.getElementById("preferredEvent").value =
+                    savedEvent;
+            }
+        };
+
+        // Clear Preferences
+        function clearPreferences() {
+
+            localStorage.clear();
+
+            sessionStorage.clear();
+
+            document.getElementById("savedMessage").textContent =
+                "Preferences cleared!";
+        }
 
     </script>
 
